@@ -4,8 +4,8 @@
 
 I build and maintain the **Sales module of a Manufacturing ERP platform** at Tata Consultancy Services, covering the order-to-invoice cycle: purchase orders, inventory, dispatch and invoicing. I spend most of my time on backend logic and database performance.
 
-- 🔨 **Building now:** [SQL Performance Lab](https://github.com/Krit-coder/sql-performance-lab), finding and fixing slow queries on a 14M+ row MySQL dataset
-- ✅ **Just finished:** [Flash Sale Order System](https://github.com/Krit-coder/flash-sale-order-system), event-driven microservices that never oversell
+- 🔨 **Building now:** Rate-Limited URL Shortener, with Redis caching, a token-bucket rate limiter and load tests
+- ✅ **Recently finished:** [Flash Sale Order System](https://github.com/Krit-coder/flash-sale-order-system) and [SQL Performance Lab](https://github.com/Krit-coder/sql-performance-lab)
 - 🎯 **Open to:** SDE / Java Backend Developer roles
 - 📫 **Reach me:** [LinkedIn](https://www.linkedin.com/in/krit-raj) · [kritraj.work@gmail.com](mailto:kritraj.work@gmail.com)
 
@@ -33,13 +33,33 @@ Sells limited stock to a sudden crowd of buyers without overselling. Order, inve
 
 ---
 
+### 🗄 Featured: [SQL Performance Lab](https://github.com/Krit-coder/sql-performance-lab)
+
+Ten slow queries on a **14.35M-row** MySQL 8.4 database, each diagnosed with `EXPLAIN ANALYZE` and fixed with indexes or query rewrites. Every result is measured before and after.
+
+[![Before vs after for all 10 queries](https://raw.githubusercontent.com/Krit-coder/sql-performance-lab/main/benchmarks/results-chart.png)](https://github.com/Krit-coder/sql-performance-lab)
+
+| Highlight | Result |
+|---|---|
+| Order details page (full scan of 8.4M rows) | **1,480 ms → 0.024 ms** |
+| Customer order history (composite index) | **364 ms → 0.065 ms** |
+| Admin list, page 50,001 (keyset pagination) | **1,111 ms → 0.50 ms** |
+| Indexes needed for all 10 queries | **4** |
+| JPA "My Orders" page (N+1 fixed) | **77 → 1 SQL query** |
+
+- **Found in the plans:** functions like `YEAR()` and `LOWER()` and a hidden type conversion each stopped MySQL from using an index. Fixing them needed a rewrite, not a new index.
+- **Honest about limits:** one query has no index fix, and the indexes made two other plans slower. Both are measured and explained, along with the extra storage and insert time the indexes cost.
+
+**Stack:** MySQL 8.4 · Java 21 · Spring Boot · Hibernate · JUnit 5 · Docker
+
+---
+
 ### 📌 More Projects
 
 | Project | What it shows | Stack | Status |
 |---|---|---|---|
-| [SQL Performance Lab](https://github.com/Krit-coder/sql-performance-lab) | Slow queries on 14M+ rows, fixed using EXPLAIN, with before/after benchmarks | MySQL 8.4, Java, Docker | 🔨 In progress |
-| Rate-Limited URL Shortener | Token-bucket rate limiting, Redis caching, load testing | Spring Boot, Redis, MySQL | 🗓 Planned |
-| Leave Planner ([frontend](https://github.com/Krit-coder/leave-planner) · [backend](https://github.com/Krit-coder/leave-planner-backend)) | Full-stack leave planning app | Angular, Spring Boot | ✅ Built |
+| Leave Planner ([frontend](https://github.com/Krit-coder/leave-planner) · [backend](https://github.com/Krit-coder/leave-planner-backend)) | A shared team calendar showing who's off: drag-to-add leave, clash warnings, and edit rights by role | Angular 22 (signals) · Spring Boot 4.1 · MySQL · Flyway · Testcontainers | ✅ Built · redeploy pending |
+| Rate-Limited URL Shortener | Token-bucket rate limiting, Redis caching, load testing | Spring Boot, Redis, MySQL | 🔨 In progress |
 
 ---
 
@@ -47,8 +67,8 @@ Sells limited stock to a sudden crowd of buyers without overselling. Order, inve
 
 | | |
 |---|---|
-| **Backend** | Java (8+, 21) · Spring Boot · Spring Cloud · REST APIs · JPA/Hibernate |
-| **Data & messaging** | MySQL (indexing, query tuning, EXPLAIN) · Kafka · Redis · Flyway |
-| **Testing** | JUnit 5 · Mockito · Testcontainers · k6 |
+| **Backend** | Java (8+, 21) · Spring Boot · Spring Cloud · Spring Security (JWT) · REST APIs · JPA/Hibernate |
+| **Data & messaging** | MySQL (indexing, query tuning, EXPLAIN ANALYZE) · Kafka · Redis · Flyway |
+| **Testing** | JUnit 5 · Mockito · Testcontainers · k6 · Vitest |
 | **DevOps & tools** | Docker · GitHub Actions · Git · IntelliJ IDEA |
-| **Frontend** | Angular · TypeScript |
+| **Frontend** | Angular (signals, standalone components) · TypeScript |
